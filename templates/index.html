@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}仿CSDN首页{% endblock %}
+
+{% block main %}
+
+     <h3>博客列表</h3>
+            <div class="row row-cols-2 row-gap-4">
+            {% for blog in blogs %}
+                <div class="col">
+                    <div class="card ">
+                      <div class="card-header">
+                        <a href="{% url 'blog:blog_detail' blog_id=blog.id %}">{{ blog.title }}</a>
+                      </div>
+                      <div class="card-body" style="height: 160px">
+                        <p class="card-text">{{ blog.content|striptags |truncatechars:200}}</p>
+                      </div>
+                      <div class="card-footer text-muted d-flex justify-content-between">
+                            <div>
+                                <img src="{% static 'image/641.webp' %}" class="rounded-circle" height="50px" width="50px" alt="">
+                                {{ blog.author.username }}
+                            </div>
+                            <div style="margin: 9px">
+                                发布时间: {{ blog.pub_time|date:'Y年m月d日 h时i分' }}
+                            </div>
+                      </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            </div>
+{% endblock %}
+
+
+
+
